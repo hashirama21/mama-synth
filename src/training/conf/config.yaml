@@ -1,0 +1,46 @@
+defaults:
+  - base_config
+  - _self_
+
+hydra:
+  job:
+    chdir: false         # Keep working directory unchanged (paths stay relative to launch dir)
+  output_subdir: null    # Don't write .hydra/ in the launch dir
+
+experiment_name: mama_synth
+
+data:
+  data_dir: ???           # Required — override via CLI: data.data_dir=/path/to/data
+  val_split: 0.1
+  n_workers: 4
+  seed: 42
+
+model:
+  image_size: 512
+  ngf: 64
+  ndf: 64
+  n_residual_blocks: 9
+  n_downsampling: 4
+  n_discriminator_layers: 3
+  n_discriminator_scales: 3
+  use_mask_conditioning: true
+
+train:
+  subtraction_target: true
+  n_epochs: 200
+  n_epochs_decay: 100
+  batch_size: 4
+  lr: 2e-4
+  beta1: 0.5
+  beta2: 0.999
+  lambda_l1: 10.0
+  lambda_roi: 4.0
+  lambda_perceptual: 0.5
+  lambda_feature_matching: 10.0
+  flip_probability: 0.5
+  intensity_jitter: 0.05
+  save_every_epochs: 10
+  mixed_precision: true
+  resume_checkpoint: null
+
+use_tta: true

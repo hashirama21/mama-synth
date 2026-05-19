@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import logging
 import pickle
-import sys
 from pathlib import Path
 from typing import Any, Optional, Protocol, Union
 
@@ -86,7 +85,6 @@ class RadiomicsClassifier:
             return XGBClassifier(
                 n_estimators=100,
                 max_depth=5,
-                use_label_encoder=False,
                 eval_metric="logloss",
                 random_state=42,
             )
@@ -306,7 +304,7 @@ class EnsembleClassifier:
             try:
                 clf = CNNClassifier(task=task, model_path=pt_path)
                 ensemble.add_cnn_model(clf)
-            except (ImportError, Exception) as e:
+            except Exception as e:
                 logger.warning(
                     "Failed to load CNN model %s: %s",
                     pt_path.name, e,

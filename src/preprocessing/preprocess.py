@@ -54,7 +54,6 @@ from PIL import Image
 import matplotlib
 matplotlib.use('Agg')  # non-interactive backend; safe for headless / server use
 import matplotlib.pyplot as plt
-import os
 
 logging.basicConfig(
     level=logging.INFO,
@@ -81,7 +80,7 @@ class Preprocessor:
         segmentation_dir: str,
         output_dir: str,
         csv_output_path: str = "report.csv",
-        global_stats_path: str = None,
+        global_stats_path: Optional[str] = None,
         skip_ambiguous_shapes: bool = False,
     ):
         """
@@ -173,14 +172,14 @@ class Preprocessor:
         sitk.WriteImage(sitk.GetImageFromArray(image_2d), str(output_path))
         logger.info(f"Saved MHA: {output_path}")
 
-    def save_png(self, image_2d: np.ndarray, output_path: Path, hi: np.float32=None, is_label: bool = False) -> None:
+    def save_png(self, image_2d: np.ndarray, output_path: Path, hi: Optional[float] = None, is_label: bool = False) -> None:
         """Save a 2D array as PNG (normalised to 0-255)."""
         image_2d = np.nan_to_num(np.asarray(image_2d), nan=0.0, posinf=0.0, neginf=0.0)
         if is_label:
             image_2d = (np.rint(image_2d) > 0).astype(np.uint8) * 255
         else:
             lo = np.min(image_2d)
-            if hi > lo:
+            if hi is not None and hi > lo:
                 image_2d = ((image_2d - lo) / (hi - lo) * 255).astype(np.uint8)
             else:
                 image_2d = image_2d.astype(np.uint8)
@@ -352,7 +351,8 @@ class Preprocessor:
             phase_files = []
 
             for file_path in sorted(patient_folder.iterdir()):
-                if file_path.is_file() and file_path.suffix in ('.nii', '.gz', '.mha'):
+                name = file_path.name
+                if file_path.is_file() and (name.endswith('.nii.gz') or name.endswith('.nii') or name.endswith('.mha')):
                     stem = file_path.stem.replace('.nii', '')
                     parts = stem.rsplit('_', 1)
                     if len(parts) == 2:

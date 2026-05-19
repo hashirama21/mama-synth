@@ -57,7 +57,7 @@ def find_pre_contrast_file(patient_folder: Path):
     for f in patient_folder.iterdir():
         if not f.is_file():
             continue
-        if f.suffix not in ('.nii', '.gz', '.mha'):
+        if not (f.name.endswith('.nii.gz') or f.name.endswith('.nii') or f.name.endswith('.mha')):
             continue
         stem = f.stem.replace('.nii', '')
         parts = stem.rsplit('_', 1)

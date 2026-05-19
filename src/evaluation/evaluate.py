@@ -454,7 +454,6 @@ def load_segmentation_model(
         os.environ["nnUNet_raw"] = "/tmp/nnunet_raw"
         os.environ["nnUNet_preprocessed"] = "/tmp/nnunet_preprocessed"
         os.environ["nnUNet_results"] = "/tmp/nnunet_results"
-        import logging
         import torch
         from nnunetv2.inference.predict_from_raw_data import nnUNetPredictor
     except ImportError:
@@ -497,7 +496,6 @@ def load_segmentation_model(
     )
 
     import tempfile
-    import SimpleITK as sitk
     from contextlib import redirect_stdout, redirect_stderr
     from io import StringIO
 

@@ -16,7 +16,6 @@ The model is cached at **module level** to avoid OOM in long sessions.
 from __future__ import annotations
 
 import logging
-import sys
 
 import numpy as np
 

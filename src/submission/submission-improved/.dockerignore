@@ -1,0 +1,11 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+.git
+.gitignore
+src/submission/submission-improved/test/
+src/submission/submission-gan/
+src/evaluation/
+src/preprocessing/
+*.tar.gz
+*.zip

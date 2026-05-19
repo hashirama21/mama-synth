@@ -3,6 +3,8 @@
 
 Synthesizing Virtual Contrast-Enhancement in Breast MRI 🎗️
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hashirama21/mama-synth/blob/main/MAMA_SYNTH_Colab.ipynb)
+
 MAMA-SYNTH is a challenge focused on synthesizing virtual post-contrast breast MRI from pre-contrast T1-weighted MRI. The benchmark is designed to support the development of clinically meaningful contrast-reduced and contrast-free breast MRI workflows.
 
 Dynamic contrast-enhanced MRI (DCE-MRI) plays a central role in breast cancer diagnosis, treatment planning, and disease monitoring. However, the use of gadolinium-based contrast agents introduces important concerns related to patient safety, environmental contamination, and accessibility of advanced imaging workflows. MAMA-SYNTH provides a standardized evaluation framework for generative models that aim to recover diagnostically relevant post-contrast information from non-contrast acquisition.
@@ -50,7 +52,7 @@ mama-synth/
 Clone the repository and install the required libraries:
 
 ```bash
-git clone https://github.com/mama-research/mama-synth.git
+git clone https://github.com/hashirama21/mama-synth.git
 cd mama-synth
 pip install -r requirements.txt
 ```

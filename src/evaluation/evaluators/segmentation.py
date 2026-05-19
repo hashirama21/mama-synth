@@ -19,7 +19,12 @@ import numpy as np
 from scipy import ndimage
 
 from .base import BaseEvaluator, Case, EvaluationResult
-from tqdm import tqdm
+
+try:
+    from tqdm import tqdm
+except ImportError:
+    def tqdm(it, **_):  # type: ignore[misc]
+        return it
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +61,7 @@ class SegmentationEvaluator(BaseEvaluator):
                     # Using inf would make the aggregate mean infinite and
                     # uninformative; the diagonal preserves ranking signal
                     # from cases where segmentation did succeed.
-                    h, w = gt_mask.shape[-2], gt_mask.shape[-1]
+                    h, w = gt_mask.shape[0], gt_mask.shape[1]
                     hd95_penalty = float(np.sqrt(h ** 2 + w ** 2))
                     logger.warning(
                         "%s — segmentation model returned an empty mask "

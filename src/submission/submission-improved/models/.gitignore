@@ -1,0 +1,4 @@
+# Model artefacts — populated by export_weights.py, never committed
+*.pt
+*.pth
+config.yaml
